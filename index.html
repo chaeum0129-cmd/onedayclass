@@ -12,16 +12,16 @@
   :root{
     --ink:#1a1a1a;
     --line:#222;
-    --red:#c62828;
-    --blue:#1565c0;
+    --red:#a24b3d;      /* 포스터 톤에 맞춘 차분한 색 */
+    --blue:#3f5c82;
     --paper:#ffffff;
     --card-alpha:0.68;
-    --c-black:#1a1a1a;
-    --c-green:#2e7d32;
-    --c-blue:#1565c0;
-    --c-orange:#c0631a;
-    --c-red:#c62828;
-    --c-purple:#6a1b9a;
+    --c-black:#1e2235;   /* 네이비 */
+    --c-green:#4c6b4f;   /* 올리브 그린 */
+    --c-blue:#3f5c82;    /* 스모키 블루 */
+    --c-orange:#9a7340;  /* 골드 브라운 */
+    --c-red:#a24b3d;     /* 테라코타 */
+    --c-purple:#6c5478;  /* 더스티 플럼 */
   }
   *{box-sizing:border-box}
   html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
@@ -93,7 +93,7 @@
   /* 달력 — 글씨 크게 */
   .cal{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}
   .cal th{font-size:13px;font-weight:800;padding:6px 0;background:var(--navy);color:#fff;letter-spacing:2px}
-  .cal th.sun{color:#ffb4a8} .cal th.sat{color:#b8c8ff}
+  .cal th.sun{color:#e6a596} .cal th.sat{color:#a9bad6}
   .cal td{border:1px solid var(--line);vertical-align:top;overflow:hidden;padding:3px 3px 4px;position:relative}
   .cal td.empty{background:#faf7f2}
   .daynum{font-size:14px;font-weight:800;position:absolute;top:3px;left:6px;color:var(--navy)}
@@ -304,12 +304,12 @@
 
 <script>
 const COLORS = [
-  {key:'black', label:'검정', css:'var(--c-black)'},
-  {key:'green', label:'초록', css:'var(--c-green)'},
-  {key:'blue',  label:'파랑', css:'var(--c-blue)'},
-  {key:'orange',label:'주황', css:'var(--c-orange)'},
-  {key:'red',   label:'빨강', css:'var(--c-red)'},
-  {key:'purple',label:'보라', css:'var(--c-purple)'},
+  {key:'black', label:'네이비', css:'var(--c-black)'},
+  {key:'green', label:'올리브', css:'var(--c-green)'},
+  {key:'blue',  label:'블루', css:'var(--c-blue)'},
+  {key:'orange',label:'골드', css:'var(--c-orange)'},
+  {key:'red',   label:'테라코타', css:'var(--c-red)'},
+  {key:'purple',label:'플럼', css:'var(--c-purple)'},
 ];
 const STARTER_CATS = ['홈베이커리','파티스리베이직','채식베이커리'];
 const CATS_KEY = 'oneday_cats';       // 과정(대분류) 목록
