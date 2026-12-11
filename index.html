@@ -199,12 +199,11 @@
     </div>
     <div class="card">
       <div class="applyrow">
-      <div class="apply-head">접수방법<small id="priceTxt" contenteditable="true">1회 50,000 ~</small></div>
+      <div class="apply-head">접수방법</div>
       <div class="apply-box">
-        <div contenteditable="true">– 전화로 잔여석 확인 후 등록하세요. 등록순으로 마감됩니다. (2인 1조로 운영, 정원 5~10명)</div>
+        <div contenteditable="true">– 전화로 잔여석 확인 후 등록하세요. 등록순으로 마감됩니다. (2인 1조로 운영, 정원 최대 15명)</div>
         <div contenteditable="true">– 학원 내방 또는 무통장 입금</div>
         <div contenteditable="true">– TEL : 031-8077-2432</div>
-        <div contenteditable="true">– 입금정보 : 케이뱅크 100-202-688136  예금주 : 조성길</div>
         <div class="red" contenteditable="true">– 품목마다 금액이 상이하니 학원에서 안내 받고 등록하세요~</div>
       </div>
       </div>
@@ -223,7 +222,6 @@
           <ul>
             <li contenteditable="true">* 준비물 : 앞치마, 행주</li>
             <li contenteditable="true">* 완납기준 순차배정, 주차가능 (전액지원)</li>
-            <li contenteditable="true">* 연령층 상관없이 등록 가능</li>
           </ul>
           <div class="phone" contenteditable="true">☎ 031) 8077-2432</div>
         </div>
@@ -420,7 +418,12 @@ function saveMonth(){
 function loadGlobal(){
   try{
     const g = JSON.parse(localStorage.getItem(GLOBAL_KEY)||'{}');
-    if(g.price) $('#priceTxt').textContent = g.price;
+    if(!g.v2){
+      if(Array.isArray(g.apply)) g.apply=g.apply.filter(t=>!/입금정보|예금주|계좌/.test(t||"")).map(t=>(t||"").replace(/정원\s*[0-9~\s]+명/,"정원 최대 15명"));
+      if(Array.isArray(g.notes)) g.notes=g.notes.filter(t=>!/연령/.test(t||""));
+      delete g.price; g.v2=true;
+      try{ localStorage.setItem(GLOBAL_KEY, JSON.stringify(g)); }catch(e){}
+    }
     if(g.apply){ document.querySelectorAll('.apply-box [contenteditable]').forEach((el,i)=>{ if(g.apply[i]!=null) el.textContent=g.apply[i]; }); }
     if(g.notes){ document.querySelectorAll('.footer .notes li').forEach((el,i)=>{ if(g.notes[i]!=null) el.textContent=g.notes[i]; }); }
     if(g.phone) $('.footer .phone').textContent=g.phone;
@@ -429,7 +432,7 @@ function loadGlobal(){
 }
 function saveGlobal(){
   const g = {
-    price: $('#priceTxt').textContent,
+    v2: true,
     apply: [...document.querySelectorAll('.apply-box [contenteditable]')].map(e=>e.textContent),
     notes: [...document.querySelectorAll('.footer .notes li')].map(e=>e.textContent),
     phone: $('.footer .phone').textContent,
