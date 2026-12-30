@@ -486,7 +486,15 @@ function renderCalendar(){
     }
     body.appendChild(tr);
   }
+  fitNames();
   fitRows();
+}
+/* 제품명이 칸보다 길면 글자를 조금씩 줄여서 잘리지 않게 (최소 8px) */
+function fitNames(){
+  document.querySelectorAll('#calBody .entry .nm').forEach(el=>{
+    let fs=parseFloat(el.style.fontSize)||14;
+    while(el.scrollWidth>el.clientWidth+0.5 && fs>8){ fs-=0.5; el.style.fontSize=fs+'px'; }
+  });
 }
 /* 달력 줄 높이를 남는 공간만큼 늘려서 포스터를 꽉 채움 */
 function fitRows(){
@@ -501,7 +509,8 @@ function fitRows(){
   for(let k=0;k<10;k++){ const big=nat.filter(h=>h>x); const rest=total-big.reduce((a,b)=>a+b,0), n=nat.length-big.length; if(!n) break; const nx=rest/n; if(Math.abs(nx-x)<.5){x=nx;break;} x=nx; }
   trs.forEach((tr,i)=>tr.style.height=Math.floor(Math.max(nat[i],x))+'px');
 }
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitRows);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ renderCalendar(); });
+window.addEventListener('beforeprint',()=>{ fitNames(); });
 function escapeHtml(s){return (s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 
 /* ---------- 편집 패널 ---------- */
