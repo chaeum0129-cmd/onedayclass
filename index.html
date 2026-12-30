@@ -169,16 +169,16 @@
   <label>월
     <select id="selMonth"></select>
   </label>
-  <button class="btn" id="btnEdit">✏️ 편집 모드</button>
-  <button class="btn" id="btnMenuMgr">📋 메뉴 목록</button>
-  <button class="btn" id="btnCatMgr">🎓 과정 관리</button>
-  <button class="btn" id="btnTimeMgr">⏰ 시간 종류</button>
+  <button class="btn" id="btnEdit">편집 모드</button>
+  <button class="btn" id="btnMenuMgr">메뉴 목록</button>
+  <button class="btn" id="btnCatMgr">과정 관리</button>
+  <button class="btn" id="btnTimeMgr">시간 종류</button>
   <div class="sp"></div>
   <button class="btn ghost" id="btnExport">백업 저장</button>
   <label class="btn ghost" style="cursor:pointer">백업 불러오기
     <input type="file" id="importFile" accept="application/json" style="display:none">
   </label>
-  <button class="btn primary" id="btnPrint">🖨️ PDF / 인쇄</button>
+  <button class="btn primary" id="btnPrint">PDF / 인쇄</button>
   <label>크기
     <select id="imgSize">
       <option value="1080">네이버 소식용 (1080)</option>
@@ -186,8 +186,8 @@
       <option value="2480">인쇄용 (2480)</option>
     </select>
   </label>
-  <button class="btn primary" id="btnPng">🖼️ PNG 저장</button>
-  <button class="btn primary" id="btnJpg">🖼️ JPG 저장</button>
+  <button class="btn primary" id="btnPng">PNG 저장</button>
+  <button class="btn primary" id="btnJpg">JPG 저장</button>
   <div class="hint">날짜 칸을 클릭하면 메뉴를 추가·수정할 수 있어요. 네이버 플레이스 소식에 올릴 땐 "네이버 소식용(1080) + PNG"가 가장 덜 깨집니다. 입력 내용은 이 브라우저에 월별로 자동 저장됩니다.</div>
 </div>
 
@@ -591,7 +591,7 @@ $('#btnSaveDay').addEventListener('click',()=>{
 $('#btnEdit').addEventListener('click',()=>{
   editing=!editing;
   document.body.classList.toggle('editing',editing);
-  $('#btnEdit').textContent = editing ? '✅ 편집 종료' : '✏️ 편집 모드';
+  $('#btnEdit').textContent = editing ? '편집 종료' : '편집 모드';
   $('#btnEdit').classList.toggle('primary',editing);
 });
 
@@ -738,7 +738,7 @@ $('#btnCatSave').addEventListener('click',()=>{
 /* 연/월 선택 */
 function buildSelectors(){
   const ys=$('#selYear'), ms=$('#selMonth');
-  for(let y=2025;y<=2030;y++) ys.add(new Option(y+'년',y));
+  for(let y=2025;y<=Math.max(2030,new Date().getFullYear()+2);y++) ys.add(new Option(y+'년',y));
   for(let m=1;m<=12;m++) ms.add(new Option(m+'월',m));
   ys.value=state.year; ms.value=state.month;
   ys.addEventListener('change',()=>{ saveMonth(); loadMonth(+ys.value,+ms.value); renderCalendar(); });
@@ -775,6 +775,7 @@ $('#importFile').addEventListener('change',e=>{
 });
 
 /* ---------- 시작 ---------- */
+{ const now=new Date(); state.year=now.getFullYear(); state.month=now.getMonth()+1; }   // 열면 이번 달
 loadGlobal();
 loadCats();
 loadMenus();
