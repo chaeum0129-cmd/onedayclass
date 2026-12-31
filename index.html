@@ -86,6 +86,11 @@
   .apply-head{flex:none;width:112px;background:var(--cream);border-radius:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:800;font-size:14px;color:var(--navy);letter-spacing:2px}
   .apply-head small{letter-spacing:0;font-weight:700;font-size:13px;color:var(--gold);margin-top:3px}
   .apply-box{flex:1;font-size:12px;line-height:1.6;color:#333;border-left:2px solid var(--gold2);padding:2px 0 2px 12px}
+  .qrbox{flex:none;width:84px;text-align:center}
+  .qrbox img{display:block;width:84px;height:84px}
+  .qrbox span{display:block;font-size:10px;font-weight:700;line-height:1.2;color:var(--navy);white-space:nowrap}
+  .poster.noqr .qrbox{display:none}
+  .poster:not(.noqr) .apply-head{width:80px;font-size:13px;letter-spacing:1px}
   .apply-box .red{color:var(--red);font-weight:700}
   .apply-box [contenteditable]{outline:none}
   .apply-box [contenteditable]:focus{background:#fff7ee}
@@ -178,6 +183,7 @@
   <label class="btn ghost" style="cursor:pointer">백업 불러오기
     <input type="file" id="importFile" accept="application/json" style="display:none">
   </label>
+  <label><input type="checkbox" id="chkQr" checked> 일정 QR 넣기</label>
   <button class="btn primary" id="btnPrint">PDF / 인쇄</button>
   <label>크기
     <select id="imgSize">
@@ -206,6 +212,8 @@
         <div contenteditable="true">– TEL : 031-8077-2432</div>
         <div class="red" contenteditable="true">– 품목마다 금액이 상이하니 학원에서 안내 받고 등록하세요~</div>
       </div>
+      <!-- QR 연결 주소: https://chaeum0129-cmd.github.io/Gallery/schedule.html#oneday -->
+      <div class="qrbox"><img alt="원데이 일정 QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAB+UlEQVR42u2bS46EMAxEreEAORJX50gcIJIbHDs2aDa9mqmoskCksXrBk+PyB9Gv1iG0pz3t/5P9Kb52u2v9/o8+ftKjqcbz7bL/ke8W7f/W/ua7DdbG9yK+XXc3310NrW3vdZIvKt/EONDa1hzWnppj7+SLztcwjmM7juadfBfy3y6GNkJvF/rvSvFXJ1ALvU3nA8ZfYL6pnzf99UL9jMw3V1I1T344sedTfJ+Y8bd1T31dVXn8fQRm+i+m/9ZaxrjkmS1W32g9hDXfJ2L8TX31ypQiExb6L7L/DshGUCP0Zk3La5bUz7j5UY216ttZ2ij0yRcz/u5nuO4xS5NVaUVgJl/g+saUUXEqa81/qa+A9ZXXIrPc8ShXznYS+YLWNzzgSgA9p2qOB+QLzHcE3JkJe9XKhFc0/qmvsPWzlgP55bVVWPN9gvYXXqnvnN+ITIn6GZnvVM3RDnZVFcw7+7/gfHupVCbkOLg9UyJfbP3sgio7hTFup0p9tUj/KCftpvDymVnG3xXmc0xERye4qC/67wrzG+nEMWm3aQnM5As9fyXvIqUf1+Hi5Iv+/YJP6khtJzlu5r9LzD+3/DQlF+tXS3y/sGnWJ8voc8me+D7R+Tafis2o61v67yr5kWRDvwxm0X9X0c8hsh5DHPRf+PyX37/TnvZQ9h8NKYpdbP6UcAAAAABJRU5ErkJggg=="><span>원데이 일정 보기</span></div>
       </div>
 
       <table class="cal">
@@ -594,6 +602,12 @@ $('#btnEdit').addEventListener('click',()=>{
   $('#btnEdit').textContent = editing ? '편집 종료' : '편집 모드';
   $('#btnEdit').classList.toggle('primary',editing);
 });
+
+/* 일정 QR 넣기 (선택 상태는 이 브라우저에 저장) */
+function applyQr(){ $('#poster').classList.toggle('noqr', !$('#chkQr').checked); }
+try{ $('#chkQr').checked = localStorage.getItem('oneday_qr')!=='0'; }catch(e){}
+applyQr();
+$('#chkQr').addEventListener('change',()=>{ try{ localStorage.setItem('oneday_qr', $('#chkQr').checked?'1':'0'); }catch(e){} applyQr(); renderCalendar(); });
 
 $('#btnPrint').addEventListener('click',()=>window.print());
 
